@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team 08 — E-Commerce Frontend Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Separated stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- CUSTOM CURSOR -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <div id="pbar"></div>
+
+  <!-- AURORA -->
+  <div class="aurora">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <div class="orb o4"></div>
+  </div>
+  <div class="grid-ov"></div>
+  <canvas id="particles-canvas" style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5"></canvas>
+
+  <!-- NAVBAR -->
+  <nav id="nb">
+    <div class="nb-brand">Team 08 &nbsp;/&nbsp; E-Commerce</div>
+    <ul class="nb-links">
+      <li><a href="#hero" class="act">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#workflow">Workflow</a></li>
+      <li><a href="#demo">Demo</a></li>
+    </ul>
+    <div class="nb-r">
+      <button class="ibt" id="autoPlayBtn" onclick="toggleAutoPlay()" title="Auto Presentation Mode"><i class="fa fa-tv"
+          id="playIcon"></i></button>
+      <button class="ibt" onclick="tgTh()" title="Toggle theme"><i class="fa fa-moon" id="thi"></i></button>
+      <button class="ham" id="hbtn" onclick="tgMm()"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mm" id="mmenu">
+    <a href="#hero" onclick="cMm()">Home</a>
+    <a href="#about" onclick="cMm()">About</a>
+    <a href="#features" onclick="cMm()">Features</a>
+    <a href="#team" onclick="cMm()">Team</a>
+    <a href="#workflow" onclick="cMm()">Workflow</a>
+    <a href="#demo" onclick="cMm()">Demo</a>
+  </div>
+
+  <!-- ① HERO -->
+  <section id="hero">
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="ring r3"></div>
+    <div class="fw fw1">HTML5</div>
+    <div class="fw fw2">CSS Grid</div>
+    <div class="fw fw3">JavaScript</div>
+    <div class="fw fw4">LocalStorage</div>
+    <div class="hero-in">
+      <div class="h-badge rv">
+        <i class="fa fa-graduation-cap"></i> College Project Presentation &nbsp;·&nbsp; 2025
+      </div>
+      <h1 class="h-title rv d1"><span class="gt">E-Commerce</span><br />Website Frontend</h1>
+      <p class="h-tag rv d2">Building a Modern, Responsive Shopping Experience<br />with pure HTML, CSS &amp;
+        JavaScript.</p>
+      <div class="h-acts rv d3">
+        <a href="#about" class="bp"><span>Explore Project</span><i class="fa fa-arrow-down"></i></a>
+        <a href="#demo" class="bg"><i class="fa fa-play"></i><span>See Demo</span></a>
+      </div>
+      <div class="h-meta rv d4">
+        <div class="mi"><i class="fa fa-users"></i><span><strong>Team 08</strong> · 6 Members</span></div>
+        <div class="mi"><i class="fa fa-user-tie"></i><span>Led by <strong>Harshan Seliyan B.S.</strong></span></div>
+        <div class="mi"><i class="fa fa-code"></i><span><strong>Frontend</strong> · Pure Web Stack</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② ABOUT -->
+  <section id="about">
+    <div class="ab-grid">
+      <div class="rl">
+        <span class="stag">About the Project</span>
+        <h2 class="stit">What We Built &amp; Why It Matters</h2>
+        <p class="ssub">A fully functional, interactive e-commerce frontend mirroring real-world shopping — product
+          browsing, cart management — built with native web technologies only.</p>
+        <p class="ssub" style="margin-top:14px">E-commerce powers the modern economy. Building its interface teaches
+          responsive design, DOM manipulation, state management, and performance optimisation.</p>
+        <div class="ab-stats">
+          <div class="ast rv d1">
+            <div class="an" data-count="12">0</div>
+            <div class="al">Components</div>
+          </div>
+          <div class="ast rv d2">
+            <div class="an" data-count="100">0</div>
+            <div class="al">% Responsive</div>
+          </div>
+          <div class="ast rv d3">
+            <div class="an" data-count="3">0</div>
+            <div class="al">Technologies</div>
+          </div>
+          <div class="ast rv d4">
+            <div class="an" data-count="6">0</div>
+            <div class="al">Members</div>
+          </div>
+        </div>
+      </div>
+      <div class="code-box rr d2">
+        <div class="cb-top">
+          <div class="cd cd1"></div>
+          <div class="cd cd2"></div>
+          <div class="cd cd3"></div>
+          <span class="cb-lbl">eshop.js — Team 08</span>
+        </div>
+        <div class="cb-body">
+          <span class="cm">// E-Commerce App — Team 08</span><br /><br />
+          <span class="kw">const</span> products <span class="op">=</span> [<br />
+          &nbsp;&nbsp;{ <span class="str">id</span>: 1, <span class="str">name</span>: <span class="str">"Wireless
+            Earbuds"</span>,<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">price</span>: 59.99, <span class="str">cat</span>: <span
+            class="str">"Electronics"</span> },<br />
+          &nbsp;&nbsp;<span class="cm">// ... 11 more products</span><br />
+          ];<br /><br />
+          <span class="kw">function</span> <span class="fn">addToCart</span>(id) {<br />
+          &nbsp;&nbsp;<span class="kw">const</span> item <span class="op">=</span> products.<span
+            class="fn">find</span>(p <span class="op">=&gt;</span> p.id <span class="op">===</span> id);<br />
+          &nbsp;&nbsp;cart.<span class="fn">push</span>({ ...item, qty: 1 });<br />
+          &nbsp;&nbsp;<span class="fn">updateCartUI</span>();<br />
+          &nbsp;&nbsp;<span class="fn">saveToLocalStorage</span>();<br />
+          }<br /><br />
+          <span class="cm">// Responsive. Interactive. Accessible.</span><span class="cur"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ OBJECTIVES -->
+  <section id="objectives">
+    <div class="sh">
+      <span class="stag">Goals &amp; Objectives</span>
+      <h2 class="stit">What We Set Out to Achieve</h2>
+      <div class="aline"></div>
+    </div>
+    <div class="obj-g">
+      <div class="oc rv d1">
+        <div class="oi"><i class="fa fa-mobile-screen"></i></div>
+        <div class="oc-text">
+          <h4>Responsive Design</h4>
+          <p>Fluid layout across mobile, tablet, and desktop using CSS Flexbox and Grid.</p>
+        </div>
+      </div>
+      <div class="oc rv d2">
+        <div class="oi"><i class="fa fa-cart-shopping"></i></div>
+        <div class="oc-text">
+          <h4>Interactive Cart</h4>
+          <p>Fully functional add-to-cart, quantity control, and real-time total calculation.</p>
+        </div>
+      </div>
+      <div class="oc rv d3">
+        <div class="oi"><i class="fa fa-magnifying-glass"></i></div>
+        <div class="oc-text">
+          <h4>Search &amp; Filter</h4>
+          <p>Search by name, filter by category — instant results, zero page reloads.</p>
+        </div>
+      </div>
+      <div class="oc rv d1">
+        <div class="oi"><i class="fa fa-wand-magic-sparkles"></i></div>
+        <div class="oc-text">
+          <h4>Smooth Animations</h4>
+          <p>Polished micro-interactions — hover effects, modal transitions, scroll reveals.</p>
+        </div>
+      </div>
+      <div class="oc rv d2">
+        <div class="oi"><i class="fa fa-floppy-disk"></i></div>
+        <div class="oc-text">
+          <h4>LocalStorage</h4>
+          <p>Cart persists across refreshes via the browser's LocalStorage API.</p>
+        </div>
+      </div>
+      <div class="oc rv d3">
+        <div class="oi"><i class="fa fa-moon"></i></div>
+        <div class="oc-text">
+          <h4>Dark / Light Mode</h4>
+          <p>Theme toggle with CSS variables — persisted, zero flash on reload.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ FEATURES -->
+  <section id="features">
+    <div class="sh">
+      <span class="stag">Project Features</span>
+      <h2 class="stit">Core Functionalities</h2>
+      <p class="ssub">Every feature designed with real user behaviour in mind.</p>
+      <div class="aline"></div>
+    </div>
+    <div class="feat-g">
+      <div class="fc rv d1">
+        <div class="fi"><i class="fa fa-grid-2"></i></div>
+        <h3>Product Listing</h3>
+        <p>Dynamic grid from a JS data array — image, name, price, rating, and category badge.</p>
+        <div class="cn">01</div>
+      </div>
+      <div class="fc rv d2">
+        <div class="fi"><i class="fa fa-bag-shopping"></i></div>
+        <h3>Add to Cart</h3>
+        <p>One-click addition, live badge updates, quantity controls, real-time totals.</p>
+        <div class="cn">02</div>
+      </div>
+      <div class="fc rv d3">
+        <div class="fi"><i class="fa fa-mobile-screen-button"></i></div>
+        <h3>Responsive Design</h3>
+        <p>Fluid CSS Grid from 320px mobile to 1920px widescreen — every breakpoint polished.</p>
+        <div class="cn">03</div>
+      </div>
+      <div class="fc rv d4">
+        <div class="fi"><i class="fa fa-magnifying-glass"></i></div>
+        <h3>Search &amp; Filter</h3>
+        <p>Live name search + category filter buttons. Instant results, zero reloads.</p>
+        <div class="cn">04</div>
+      </div>
+      <div class="fc rv d1">
+        <div class="fi"><i class="fa fa-window-maximize"></i></div>
+        <h3>Product Modal</h3>
+        <p>Quick-view popup with large image, details, rating, and direct add-to-cart.</p>
+        <div class="cn">05</div>
+      </div>
+      <div class="fc rv d2">
+        <div class="fi"><i class="fa fa-toggle-on"></i></div>
+        <h3>Dark / Light Mode</h3>
+        <p>Full theme switching via CSS variables + localStorage. Flicker-free transitions.</p>
+        <div class="cn">06</div>
+      </div>
+      <div class="fc rv d3">
+        <div class="fi"><i class="fa fa-heart"></i></div>
+        <h3>Wishlist</h3>
+        <p>Toggleable heart per product. State persisted via localStorage across sessions.</p>
+        <div class="cn">07</div>
+      </div>
+      <div class="fc rv d4">
+        <div class="fi"><i class="fa fa-bell"></i></div>
+        <h3>Toast Notifications</h3>
+        <p>Slide-in toasts confirm every cart/wishlist action without interrupting flow.</p>
+        <div class="cn">08</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ TECHNOLOGIES -->
+  <section id="technologies">
+    <div class="sh">
+      <span class="stag">Tech Stack</span>
+      <h2 class="stit">Technologies Used</h2>
+      <p class="ssub">Built on the foundational trio of the web — pure craft, no frameworks.</p>
+      <div class="aline"></div>
+    </div>
+    <div class="tech-w">
+      <div class="tc rv d1"><span class="tib" style="color:#e34c26">&#60;/&#62;</span>
+        <div class="tn">HTML5</div>
+        <div class="ts">Structure</div>
+        <div class="tb">
+          <div class="tbf" data-w="95"></div>
+        </div>
+      </div>
+      <div class="tc rv d2"><span class="tib" style="color:#264de4">◆</span>
+        <div class="tn">CSS3</div>
+        <div class="ts">Styling</div>
+        <div class="tb">
+          <div class="tbf" data-w="92"></div>
+        </div>
+      </div>
+      <div class="tc rv d3"><span class="tib" style="color:#f7df1e">JS</span>
+        <div class="tn">JavaScript</div>
+        <div class="ts">Logic</div>
+        <div class="tb">
+          <div class="tbf" data-w="88"></div>
+        </div>
+      </div>
+      <div class="tc rv d4"><span class="tib">💾</span>
+        <div class="tn">LocalStorage</div>
+        <div class="ts">Persistence</div>
+        <div class="tb">
+          <div class="tbf" data-w="80"></div>
+        </div>
+      </div>
+      <div class="tc rv d5"><span class="tib">⚙️</span>
+        <div class="tn">CSS Grid</div>
+        <div class="ts">Layout</div>
+        <div class="tb">
+          <div class="tbf" data-w="90"></div>
+        </div>
+      </div>
+      <div class="tc rv d6"><span class="tib">📷</span>
+        <div class="tn">Font Awesome</div>
+        <div class="ts">Icons</div>
+        <div class="tb">
+          <div class="tbf" data-w="100"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ TEAM -->
+  <section id="team">
+    <div class="sh">
+      <span class="stag">The People</span>
+      <h2 class="stit">Meet Team 08</h2>
+      <p class="ssub">Six members, three pairs — each pair owning a distinct module from start to finish.</p>
+      <div class="aline"></div>
+    </div>
+    <div class="duo-g">
+      <!-- Pair 1 -->
+      <div class="dc rv d1">
+        <div class="dl"><i class="fa fa-crown"></i> Leadership &amp; Integration</div>
+        <div class="ctags">
+          <span class="ct"><i class="fa fa-sitemap"></i> Coordination</span>
+          <span class="ct"><i class="fa fa-key"></i> User Auth</span>
+          <span class="ct"><i class="fa fa-right-to-bracket"></i> Login/Logout</span>
+          <span class="ct"><i class="fa fa-clock-rotate-left"></i> Session Handling</span>
+          <span class="ct"><i class="fa fa-shield-halved"></i> Access Control</span>
+          <span class="ct"><i class="fa fa-plug-circle-check"></i> Testing</span>
+        </div>
+        <div class="dm-row">
+          <div class="dm">
+            <div class="av avl">HS</div>
+            <div class="dmi">
+              <div class="dmn">Harshan Seliyan B.S.</div>
+              <div class="lb"><i class="fa fa-crown"></i> Team Leader</div>
+            </div>
+          </div>
+          <div class="dp"><i class="fa fa-plus" style="font-size:.6rem"></i></div>
+          <div class="dm">
+            <div class="av avs a1">KP</div>
+            <div class="dmi">
+              <div class="dmn">KRISHANA.P</div>
+              <div class="dms">Integration</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Pair 2 -->
+      <div class="dc rv d2">
+        <div class="dl"><i class="fa fa-boxes-stacked"></i> Product Module</div>
+        <div class="ctags">
+          <span class="ct"><i class="fa fa-table-cells-large"></i> Product Catalog</span>
+          <span class="ct"><i class="fa fa-image"></i> Images</span>
+          <span class="ct"><i class="fa fa-mobile-screen"></i> Responsive</span>
+          <span class="ct"><i class="fa fa-window-maximize"></i> Detail View</span>
+          <span class="ct"><i class="fa fa-expand"></i> Large Image</span>
+          <span class="ct"><i class="fa fa-cart-plus"></i> Add to Cart</span>
+        </div>
+        <div class="dm-row">
+          <div class="dm">
+            <div class="av avs a2">BR</div>
+            <div class="dmi">
+              <div class="dmn">BADRINATH.R</div>
+              <div class="dms">Product Catalog</div>
+            </div>
+          </div>
+          <div class="dp"><i class="fa fa-plus" style="font-size:.6rem"></i></div>
+          <div class="dm">
+            <div class="av avs a3">AM</div>
+            <div class="dmi">
+              <div class="dmn">ADITYAVARMA.M</div>
+              <div class="dms">Detail View</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Pair 3 -->
+      <div class="dc rv d3">
+        <div class="dl"><i class="fa fa-palette"></i> UI/UX &amp; Cart</div>
+        <div class="ctags">
+          <span class="ct"><i class="fa fa-pen-ruler"></i> Clean Layout</span>
+          <span class="ct"><i class="fa fa-compass"></i> Navigation</span>
+          <span class="ct"><i class="fa fa-swatchbook"></i> Colour Scheme</span>
+          <span class="ct"><i class="fa fa-cart-shopping"></i> Cart</span>
+          <span class="ct"><i class="fa fa-trash-can"></i> Remove Items</span>
+          <span class="ct"><i class="fa fa-calculator"></i> Price Calc</span>
+        </div>
+        <div class="dm-row">
+          <div class="dm">
+            <div class="av avs a4">AR</div>
+            <div class="dmi">
+              <div class="dmn">AMIRTHAVARSHAN.R</div>
+              <div class="dms">UI/UX Design</div>
+            </div>
+          </div>
+          <div class="dp"><i class="fa fa-plus" style="font-size:.6rem"></i></div>
+          <div class="dm">
+            <div class="av avs a5">JA</div>
+            <div class="dmi">
+              <div class="dmn">JAI AKASH.B</div>
+              <div class="dms">Cart Management</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑦ WORKFLOW -->
+  <section id="workflow">
+    <div class="sh">
+      <span class="stag">Development Process</span>
+      <h2 class="stit">How We Built It</h2>
+      <p class="ssub">A structured, iterative approach — from concept to delivered product.</p>
+      <div class="aline"></div>
+    </div>
+    <div class="tl">
+      <div class="tl-line"></div>
+      <div class="ti">
+        <div class="tb2 rl">
+          <div class="tp">PHASE 01</div>
+          <div class="tt">Planning &amp; Research</div>
+          <div class="tde">Defined scope, researched competitor UIs, assigned roles, set up Git repository and project
+            structure.</div>
+          <div class="ttags"><span class="ttag">Research</span><span class="ttag">Scope</span><span
+              class="ttag">Git</span></div>
+        </div>
+        <div class="td"><i class="fa fa-clipboard-list"></i></div>
+      </div>
+      <div class="ti">
+        <div class="tb2 rr d1">
+          <div class="tp">PHASE 02</div>
+          <div class="tt">UI Design &amp; Wireframing</div>
+          <div class="tde">Wireframed all pages, established colour palette, typography, and shared CSS variable design
+            system.</div>
+          <div class="ttags"><span class="ttag">Wireframes</span><span class="ttag">Design System</span><span
+              class="ttag">CSS Vars</span></div>
+        </div>
+        <div class="td"><i class="fa fa-pencil-ruler"></i></div>
+      </div>
+      <div class="ti">
+        <div class="tb2 rl d1">
+          <div class="tp">PHASE 03</div>
+          <div class="tt">Development</div>
+          <div class="tde">Built HTML structure, CSS layouts, and all JS features — cart, search, filter, modal,
+            localStorage.</div>
+          <div class="ttags"><span class="ttag">HTML5</span><span class="ttag">CSS3</span><span
+              class="ttag">ES6</span><span class="ttag">LocalStorage</span></div>
+        </div>
+        <div class="td"><i class="fa fa-code"></i></div>
+      </div>
+      <div class="ti">
+        <div class="tb2 rr d1">
+          <div class="tp">PHASE 04</div>
+          <div class="tt">Testing &amp; Refinement</div>
+          <div class="tde">Cross-browser testing on Chrome, Firefox, Safari. Responsive testing at every breakpoint. Bug
+            fixes and animation polish.</div>
+          <div class="ttags"><span class="ttag">Cross-Browser</span><span class="ttag">Responsive</span><span
+              class="ttag">Bug Fixes</span></div>
+        </div>
+        <div class="td"><i class="fa fa-vial-circle-check"></i></div>
+      </div>
+      <div class="ti">
+        <div class="tb2 rl d1">
+          <div class="tp">PHASE 05</div>
+          <div class="tt">Presentation &amp; Deployment</div>
+          <div class="tde">Built this presentation page, recorded demo walkthrough, and submitted the final deliverable.
+          </div>
+          <div class="ttags"><span class="ttag">Demo</span><span class="ttag">Deployment</span><span
+              class="ttag">Submission</span></div>
+        </div>
+        <div class="td"><i class="fa fa-rocket"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ DEMO -->
+  <section id="demo">
+    <div class="sh">
+      <span class="stag">Live Preview</span>
+      <h2 class="stit">Project Demo</h2>
+      <p class="ssub">A simulated preview of the e-commerce interface Team 08 built.</p>
+      <div class="aline"></div>
+    </div>
+    <div class="bw rs">
+      <div class="bb">
+        <div class="bdo">
+          <div class="bd bd1"></div>
+          <div class="bd bd2"></div>
+          <div class="bd bd3"></div>
+        </div>
+        <div class="burl">https://team08-eshop.vercel.app</div>
+      </div>
+      <div class="di">
+        <div class="dcol">
+          <h4><i class="fa fa-grid-2"></i> Product Listing</h4>
+          <div class="dp2">
+            <div class="dpi">🎧</div>
+            <div>
+              <div class="dpn">Wireless ANC Headphones</div>
+              <div class="dpp">$249.00 · Electronics</div>
+            </div>
+          </div>
+          <div class="dp2">
+            <div class="dpi">⌚</div>
+            <div>
+              <div class="dpn">Minimalist Leather Watch</div>
+              <div class="dpp">$399.00 · Accessories</div>
+            </div>
+          </div>
+          <div class="dp2">
+            <div class="dpi">📷</div>
+            <div>
+              <div class="dpn">4K Mirrorless Camera</div>
+              <div class="dpp">$1,299.00 · Electronics</div>
+            </div>
+          </div>
+        </div>
+        <div class="dcol">
+          <h4><i class="fa fa-cart-shopping"></i> Cart Sidebar</h4>
+          <div class="cr"><span>🎧 Headphones <strong>×1</strong></span><span
+              style="color:var(--c1);font-weight:700">$249</span></div>
+          <div class="cr"><span>⌚ Watch <strong>×1</strong></span><span
+              style="color:var(--c1);font-weight:700">$399</span></div>
+          <div class="ctot"><span>Total</span><span>$648.00</span></div>
+          <div class="cbtn">PROCEED TO CHECKOUT</div>
+        </div>
+      </div>
+    </div>
+    <div class="da rv d2">
+      <a href="./eshop.html" target="_blank" class="bp"><span>Open Live Demo</span><i
+          class="fa fa-external-link"></i></a>
+      <a href="#team" class="bg"><i class="fa fa-users"></i><span>Meet the Team</span></a>
+    </div>
+  </section>
+
+  <!-- ⑨ CHALLENGES -->
+  <section id="challenges">
+    <div class="sh">
+      <span class="stag">Challenges &amp; Solutions</span>
+      <h2 class="stit">Problems We Solved</h2>
+      <p class="ssub">Every project hits walls. Here's how Team 08 knocked them down.</p>
+      <div class="aline"></div>
+    </div>
+    <div class="ch-g">
+      <div class="cc rv d1">
+        <div class="cch">
+          <div class="ccib"><i class="fa fa-triangle-exclamation"></i></div>
+          <div>
+            <div class="ccl">Challenge</div>
+            <div class="cct">Cart State Lost on Refresh</div>
+          </div>
+        </div>
+        <p class="ccp">Adding items worked, but refreshing wiped the cart — a poor user experience.</p>
+        <div class="sd">Solution</div>
+        <div class="sb">
+          <p>Integrated <strong>localStorage API</strong> to serialize cart on every update. Restores on page load
+            instantly.</p>
+        </div>
+      </div>
+      <div class="cc rv d2">
+        <div class="cch">
+          <div class="ccib"><i class="fa fa-triangle-exclamation"></i></div>
+          <div>
+            <div class="ccl">Challenge</div>
+            <div class="cct">Mobile Navigation Overlap</div>
+          </div>
+        </div>
+        <p class="ccp">On narrow screens the navbar overlapped content and links were too small to tap.</p>
+        <div class="sd">Solution</div>
+        <div class="sb">
+          <p>Built a <strong>hamburger menu</strong> with slide-down mobile panel. Touch targets meet the 44px WCAG
+            guideline.</p>
+        </div>
+      </div>
+      <div class="cc rv d3">
+        <div class="cch">
+          <div class="ccib"><i class="fa fa-triangle-exclamation"></i></div>
+          <div>
+            <div class="ccl">Challenge</div>
+            <div class="cct">Search + Filter Conflict</div>
+          </div>
+        </div>
+        <p class="ccp">Applying a category filter after typing a search ignored the search term.</p>
+        <div class="sd">Solution</div>
+        <div class="sb">
+          <p>Stored both <strong>activeFilter</strong> and <strong>searchQuery</strong> in state and composed both in
+            one <code>renderProducts()</code> call.</p>
+        </div>
+      </div>
+      <div class="cc rv d1">
+        <div class="cch">
+          <div class="ccib"><i class="fa fa-triangle-exclamation"></i></div>
+          <div>
+            <div class="ccl">Challenge</div>
+            <div class="cct">Theme Flash on Load</div>
+          </div>
+        </div>
+        <p class="ccp">Light mode saved but the page briefly flashed dark before switching.</p>
+        <div class="sd">Solution</div>
+        <div class="sb">
+          <p>Applied <code>data-theme</code> to <code>&lt;html&gt;</code> via inline script before CSS renders —
+            eliminating the flash.</p>
+        </div>
+      </div>
+      <div class="cc rv d2">
+        <div class="cch">
+          <div class="ccib"><i class="fa fa-triangle-exclamation"></i></div>
+          <div>
+            <div class="ccl">Challenge</div>
+            <div class="cct">Image Aspect Inconsistency</div>
+          </div>
+        </div>
+        <p class="ccp">Varying image dimensions caused product cards to shift height and break grid alignment.</p>
+        <div class="sd">Solution</div>
+        <div class="sb">
+          <p>Wrapped images in <strong>aspect-ratio: 1/1</strong> containers with <code>object-fit: cover</code> for
+            uniform sizing.</p>
+        </div>
+      </div>
+      <div class="cc rv d3">
+        <div class="cch">
+          <div class="ccib"><i class="fa fa-triangle-exclamation"></i></div>
+          <div>
+            <div class="ccl">Challenge</div>
+            <div class="cct">Scroll Reveal Performance</div>
+          </div>
+        </div>
+        <p class="ccp">Scroll event listeners for animations caused jank on lower-end devices.</p>
+        <div class="sd">Solution</div>
+        <div class="sb">
+          <p>Replaced with <strong>IntersectionObserver API</strong> — fires off the main thread, buttery-smooth with
+            near-zero CPU overhead.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑩ FUTURE -->
+  <section id="future">
+    <div class="sh">
+      <span class="stag">What's Next</span>
+      <h2 class="stit">Future Enhancements</h2>
+      <p class="ssub">The frontend is just the beginning. Our roadmap to a full-stack product.</p>
+      <div class="aline"></div>
+    </div>
+    <div class="fut-g">
+      <div class="futc rv d1">
+        <div class="fic"><i class="fa fa-server"></i></div>
+        <h4>Backend Integration</h4>
+        <p>Node.js + Express REST API for real product data, orders, and inventory management.</p>
+      </div>
+      <div class="futc rv d2">
+        <div class="fic"><i class="fa fa-credit-card"></i></div>
+        <h4>Payment Gateway</h4>
+        <p>Stripe or Razorpay for secure checkout with card and UPI support.</p>
+      </div>
+      <div class="futc rv d3">
+        <div class="fic"><i class="fa fa-user-lock"></i></div>
+        <h4>User Authentication</h4>
+        <p>JWT-based login with OAuth (Google/GitHub) for frictionless account creation.</p>
+      </div>
+      <div class="futc rv d4">
+        <div class="fic"><i class="fa fa-database"></i></div>
+        <h4>MongoDB Database</h4>
+        <p>Persist products, users, and orders in MongoDB Atlas with real-time stock updates.</p>
+      </div>
+      <div class="futc rv d5">
+        <div class="fic"><i class="fa fa-robot"></i></div>
+        <h4>AI Recommendations</h4>
+        <p>Related product suggestions based on browsing history via collaborative filtering.</p>
+      </div>
+      <div class="futc rv d6">
+        <div class="fic"><i class="fa fa-chart-line"></i></div>
+        <h4>Admin Dashboard</h4>
+        <p>Role-based admin panel for managing products, sales analytics, and orders.</p>
+      </div>
+    </div>
+    <div class="rm rv" style="margin-top:52px">
+      <div class="rms">
+        <div class="rmd done">1</div>
+        <div class="rml">Frontend<br /><small>✓ Done</small></div>
+      </div>
+      <div class="rma"><i class="fa fa-chevron-right"></i></div>
+      <div class="rms">
+        <div class="rmd todo">2</div>
+        <div class="rml">Backend<br /><small>Node.js</small></div>
+      </div>
+      <div class="rma"><i class="fa fa-chevron-right"></i></div>
+      <div class="rms">
+        <div class="rmd todo">3</div>
+        <div class="rml">Database<br /><small>MongoDB</small></div>
+      </div>
+      <div class="rma"><i class="fa fa-chevron-right"></i></div>
+      <div class="rms">
+        <div class="rmd todo">4</div>
+        <div class="rml">Payments<br /><small>Stripe</small></div>
+      </div>
+      <div class="rma"><i class="fa fa-chevron-right"></i></div>
+      <div class="rms">
+        <div class="rmd todo">5</div>
+        <div class="rml">AI Features<br /><small>ML Model</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="fg">
+      <div>
+        <div class="fbn">Team 08</div>
+        <p class="fd2">E-Commerce Website (Frontend) — a college project by 6 passionate developers, led by <strong
+            style="color:var(--c1)">Harshan</strong>, learning the craft of web development.</p>
+        <div class="sr">
+          <a href="#" class="sc2"><i class="fab fa-github"></i></a>
+          <a href="#" class="sc2"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="sc2"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="sc2"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="fc2">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><i class="fa fa-chevron-right"></i><a href="#about">About Project</a></li>
+          <li><i class="fa fa-chevron-right"></i><a href="#features">Features</a></li>
+          <li><i class="fa fa-chevron-right"></i><a href="#team">Team</a></li>
+          <li><i class="fa fa-chevron-right"></i><a href="#workflow">Workflow</a></li>
+          <li><i class="fa fa-chevron-right"></i><a href="#demo">Demo</a></li>
+        </ul>
+      </div>
+      <div class="fc2">
+        <h4>Contact</h4>
+        <ul>
+          <li><i class="fa fa-user"></i><span>Harshan (Team Leader)</span></li>
+          <li><i class="fa fa-users"></i><span>Team 08 — 6 Members</span></li>
+          <li><i class="fa fa-envelope"></i><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__"
+                data-cfemail="3a4e5f5b570a027a595556565f5d5f145f5e4f">[email&#160;protected]</a></span></li>
+          <li><i class="fa fa-building-columns"></i><span>Dept. of Information Technology</span></li>
+          <li><i class="fa fa-calendar"></i><span>Academic Year 2025–26</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fb">
+      <div class="fco">© 2025–26 <span>Team 08</span>. Made with <span>♥</span> by <span>Harshan</span> &amp; Team ·
+        HTML, CSS &amp; JS.</div>
+      <div class="fps"><span class="fp">HTML5</span><span class="fp">CSS3</span><span class="fp">JavaScript</span></div>
+    </div>
+  </footer>
+
+  <!-- Separated script -->
+  <script src="script.js"></script>
+</body>
+
+</html>
